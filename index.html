@@ -1,88 +1,232 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Infinity Competitions | Coming Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
+        :root {
+            --brand: #0080ff;
+            --brand-soft: rgba(0, 128, 255, 0.18);
+            --bg: #05070d;
+            --bg-2: #0a0f1a;
+            --text: #ffffff;
+            --muted: #9aa4b2;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #000000;
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100dvh;
+            overflow-x: hidden;
         }
 
-        .container {
-            text-align: center;
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(0, 128, 255, 0.18), transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(0, 128, 255, 0.12), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 56px 24px 72px;
+            gap: 48px;
+        }
+
+        .logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 9px;
+            object-fit: cover;
+            animation: rise 900ms ease-out both;
+        }
+
+        .content {
+            text-align: center;
+            max-width: 720px;
+            animation: rise 1100ms ease-out 120ms both;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
 
         h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin: 0;
-            letter-spacing: -1px;
-            background: linear-gradient(90deg, #ffffff, #ff3231);
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -1.5px;
+            margin: 0 0 18px;
+        }
+
+        h1 .accent {
+            background: linear-gradient(90deg, #ffffff 0%, var(--brand) 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: fadeIn 2s ease-in-out;
         }
 
-        p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: #cccccc;
-            margin-top: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            animation: fadeIn 3s ease-in-out;
+        .tagline {
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            font-weight: 400;
+            color: var(--muted);
+            margin: 0 auto;
+            max-width: 540px;
+            line-height: 1.55;
         }
 
-        .loader {
-            margin-top: 30px;
-            width: 50px;
-            height: 2px;
-            background: #333;
+        .slider {
+            width: 100%;
+            max-width: 100vw;
+            overflow: hidden;
             position: relative;
-            margin-left: auto;
-            margin-right: auto;
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            animation: rise 1300ms ease-out 240ms both;
         }
 
-        .loader::after {
+        .track {
+            display: flex;
+            gap: 22px;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+
+        .slider:hover .track {
+            animation-play-state: paused;
+        }
+
+        .card {
+            width: 320px;
+            height: 220px;
+            border-radius: 9px;
+            overflow: hidden;
+            position: relative;
+            background: var(--bg-2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 600ms ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.06);
+        }
+
+        .card::after {
             content: '';
             position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 0;
-            background: #ff3231;
-            animation: loading 2s infinite;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+            pointer-events: none;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 24px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
         }
 
-        @keyframes loading {
-            0% { width: 0; left: 0; }
-            50% { width: 100%; left: 0; }
-            100% { width: 0; left: 100%; }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(calc(-50% - 11px)); }
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50%      { transform: scale(1.4); opacity: 0.6; }
+        }
+
+        @keyframes shift {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(350%); }
+        }
+
+        @media (max-width: 600px) {
+            .page { gap: 36px; padding-top: 40px; }
+            .logo { width: 140px; height: 140px; }
+            .card { width: 260px; height: 200px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Infinity Competitions</h1>
-        <p>Coming Soon</p>
-        <div class="loader"></div>
-    </div>
+    <main class="page">
+        <img
+            class="logo"
+            src="https://infinity-competition-pull-zone.b-cdn.net/logo-final.jpg"
+            alt="Infinity Competitions"
+        >
+
+        <div class="content">
+            <span class="badge">Coming Soon</span>
+            <h1>Huge prizes <span class="accent">just one ticket away</span></h1>
+            <p class="tagline">
+                Infinity Competitions is launching soon. Get ready to win the cars, tech and experiences you've been dreaming of — all from the price of a single ticket.
+            </p>
+            
+        </div>
+
+        <div class="slider" aria-label="Featured prizes">
+            <div class="track">
+                <div class="card"><img src="img1.webp" alt="Luxury car"></div>
+                <div class="card"><img src="img2.webp" alt="Premium watch"></div>
+                <div class="card"><img src="img3.webp" alt="Latest smartphone"></div>
+                <div class="card"><img src="img4.webp" alt="Dream holiday"></div>
+
+                <div class="card" aria-hidden="true"><img src="img1.webp" alt=""></div>
+                <div class="card" aria-hidden="true"><img src="img2.webp" alt=""></div>
+                <div class="card" aria-hidden="true"><img src="img3.webp" alt=""></div>
+                <div class="card" aria-hidden="true"><img src="img4.webp" alt=""></div>
+            </div>
+        </div>
+    </main>
 
 </body>
 </html>
